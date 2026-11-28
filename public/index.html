@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b2b">
+<title>Ví Thông Minh – Tự do tài chính</title>
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--ink:#183329;--muted:#718078;--green:#16784b;--green2:#e4f3e9;--red:#b83b43;--line:#e3ebe5;--gold:#d79c35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#103b2b,#19734b);color:white;padding:22px 18px 26px;border-radius:0 0 25px 25px}
+.wrap{max-width:980px;margin:auto;padding:0 14px}header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:22px;margin:12px 0 4px}header p{margin:0;color:#d6eadf;font-size:13px}
+.pill{background:#ffffff20;border:1px solid #ffffff40;padding:6px 10px;border-radius:30px;font-size:12px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.hero .metric{background:#ffffff16;border:1px solid #ffffff25;border-radius:15px;padding:13px}
+.metric small{display:block;color:#d6eadf;font-size:11px}.metric strong{display:block;font-size:23px;margin-top:4px}
+main{max-width:980px;margin:16px auto;padding:0 14px 40px}
+nav{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}
+nav button,.btn{border:0;border-radius:11px;padding:10px 13px;background:#e6eee8;color:var(--ink);font-weight:650;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #18332908}
+.card h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}
+.big{font-size:25px;font-weight:800}.danger{color:var(--red)}.good{color:var(--green)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.debt{padding:11px 0;border-top:1px solid var(--line)}.debt:first-of-type{border-top:0}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d9e4dc;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+button{cursor:pointer}.btn{margin-top:8px}.btn.small{padding:7px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.progress{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px}
+.notice{background:#fff6df;border:1px solid #f0dfb5;color:#73541b;border-radius:12px;padding:11px;font-size:12px;line-height:1.5}
+.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}.hero .metric strong{font-size:20px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span class="pill">🌿 VÍ THÔNG MINH</span><span class="pill">Hành trình tự do tài chính</span></div>
+ <h1>Kiểm soát tiền – Thoát nợ – Tích lũy</h1><p>Dữ liệu tài chính cá nhân của anh, cập nhật theo thực tế.</p>
+ <div class="hero">
+  <div class="metric"><small>TỔNG DƯ NỢ CẬP NHẬT</small><strong id="totalDebt">51.000.000đ</strong></div>
+  <div class="metric"><small>MỤC TIÊU TRẢ NỢ / THÁNG</small><strong>2.000.000đ</strong></div>
+ </div>
+</div></header>
+<main>
+<nav>
+ <button class="active" data-tab="overview">Tổng quan</button><button data-tab="debts">Khoản nợ</button><button data-tab="cash">Thu chi</button><button data-tab="business">Herbalife</button><button data-tab="reminders">Nhắc hạn</button>
+</nav>
+<section id="overview">
+ <div class="grid">
+  <div class="card"><h2>Tiến độ giảm nợ</h2><div class="big danger" id="remaining">51.000.000đ</div><div class="muted">Dư nợ còn lại</div><div class="progress"><span id="progress" style="width:0%"></span></div><div class="muted" id="progressText">0% mục tiêu đã hoàn thành</div></div>
+  <div class="card"><h2>Dòng tiền tháng</h2><div class="row"><span class="muted">Thu nhập dự kiến</span><b id="incomeShow">10.000.000đ</b></div><div class="row" style="margin-top:8px"><span class="muted">Sinh hoạt</span><b id="livingShow">8.000.000đ</b></div><div class="row" style="margin-top:8px"><span class="muted">Ngân sách trả nợ</span><b id="budgetShow">2.000.000đ</b></div><p class="muted">Nếu thu nhập chỉ 8 triệu, không thể trả thêm 2 triệu mà vẫn chi đủ 8 triệu sinh hoạt. Ưu tiên nhu cầu thiết yếu và thương lượng lịch trả.</p></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h2>Lịch thanh toán cần nhớ</h2><div id="dueOverview"></div></div>
+ <div class="notice" style="margin-top:12px">Lưu ý: dư nợ tổng không đồng nghĩa số tiền phải trả trong kỳ. Luôn mở ứng dụng/sao kê của từng bên để kiểm tra số tiền tối thiểu, số tiền toàn bộ sao kê và hạn thanh toán.</div>
+</section>
+<section id="debts" class="hidden">
+ <div class="card"><h2>Quản lý 6 khoản nợ</h2><p class="muted">Sửa dư nợ sau mỗi lần thanh toán. Đơn vị nhập: đồng.</p><div id="debtList"></div><button class="btn primary" id="saveDebts">Lưu số dư</button></div>
+ <div class="card" style="margin-top:12px"><h2>Ghi nhận thanh toán</h2><div class="formgrid"><div><label>Khoản nợ</label><select id="payDebt"></select></div><div><label>Số tiền đã trả (đ)</label><input id="payAmount" type="number" min="0" placeholder="Ví dụ 500000"></div></div><label>Ngày thanh toán</label><input id="payDate" type="date"><button class="btn primary" id="recordPay">Ghi nhận thanh toán</button><p class="muted">Ghi nhận chỉ cập nhật sổ theo dõi trong app, không tự trích tiền ngân hàng.</p></div>
+ <div class="card" style="margin-top:12px"><h2>Lịch sử thanh toán</h2><div id="history" class="muted">Chưa có giao dịch.</div></div>
+</section>
+<section id="cash" class="hidden">
+ <div class="card"><h2>Ngân sách tháng</h2><div class="formgrid"><div><label>Thu nhập (đ)</label><input id="income" type="number"></div><div><label>Chi phí sinh hoạt (đ)</label><input id="living" type="number"></div><div><label>Ngân sách trả nợ (đ)</label><input id="budget" type="number"></div><div><label>Quỹ dự phòng hiện có (đ)</label><input id="reserve" type="number"></div></div><button class="btn primary" id="saveCash">Lưu ngân sách</button><div id="cashResult" class="notice" style="margin-top:12px"></div></div>
+ <div class="card" style="margin-top:12px"><h2>Ghi chép thu chi</h2><div class="formgrid"><div><label>Loại</label><select id="txType"><option value="income">Thu nhập</option><option value="expense">Chi tiêu</option></select></div><div><label>Số tiền (đ)</label><input id="txAmount" type="number" min="0"></div></div><label>Nội dung</label><input id="txNote" placeholder="Ví dụ: bán hàng, ăn uống..."><button class="btn primary" id="addTx">Thêm giao dịch</button><div id="txList" style="margin-top:12px"></div></div>
+</section>
+<section id="business" class="hidden">
+ <div class="card"><h2>Theo dõi kinh doanh Herbalife</h2><div class="formgrid"><div><label>Doanh thu tháng (đ)</label><input id="sales" type="number"></div><div><label>Giá vốn nhập hàng (đ)</label><input id="cost" type="number"></div><div><label>Chi phí kinh doanh (đ)</label><input id="bizCost" type="number"></div><div><label>Tiền khách còn nợ (đ)</label><input id="receivable" type="number"></div></div><button class="btn primary" id="saveBiz">Lưu số liệu</button><div class="notice" id="profitResult" style="margin-top:12px"></div><p class="muted">Chỉ dùng lợi nhuận sau giá vốn và chi phí để xem xét trả nợ. Không dùng hạn mức thẻ làm vốn tự có.</p></div>
+</section>
+<section id="reminders" class="hidden">
+ <div class="card"><h2>Nhắc hạn thanh toán</h2><p class="muted">Nhắc trước hạn 3 ngày lúc 07:00 (giờ Việt Nam).</p><div id="reminderList"></div><button class="btn primary" id="enableNotify">Bật thông báo trên thiết bị</button><p class="muted" id="notifyStatus">Thông báo trình duyệt cần được cấp quyền. Trang phải được mở để kiểm tra nhắc hạn; đây không phải thông báo nền đáng tin cậy khi đóng trình duyệt.</p></div>
+ <div class="notice" style="margin-top:12px">Lịch: SPayLater ngày 01; VIB ngày 05; VietinBank Cashback ngày 06; MoMo ngày 10; Cake ngày 24. Ngày nhắc lần lượt: 26, 02, 03, 07, 21 (đối với SPayLater, nhắc vào ngày 26 tháng trước).</div>
+</section>
+<footer>Ví Thông Minh · Dữ liệu lưu trên trình duyệt của thiết bị này. Hãy sao lưu định kỳ.</footer>
+</main>
+<script>
+const initialDebts=[
+ {name:"SPayLater",balance:7000000,due:1,remind:26},
+ {name:"VIB",balance:8000000,due:5,remind:2},
+ {name:"VietinBank Cashback",balance:2000000,due:6,remind:3},
+ {name:"MoMo trả sau",balance:19000000,due:10,remind:7},
+ {name:"Cake",balance:5000000,due:24,remind:21},
+ {name:"Vay gia đình",balance:10000000,due:null,remind:null}
+];
+const defaults={debts:initialDebts,income:10000000,living:8000000,budget:2000000,reserve:0,sales:15000000,cost:0,bizCost:0,receivable:0,history:[],transactions:[],lastNotice:""};
+let data;try{data={...defaults,...JSON.parse(localStorage.getItem("viThongMinhData")||"{}")};}catch(e){data={...defaults};}
+const $=id=>document.getElementById(id), fmt=n=>new Intl.NumberFormat("vi-VN",{style:"currency",currency:"VND",maximumFractionDigits:0}).format(Number(n)||0), save=()=>localStorage.setItem("viThongMinhData",JSON.stringify(data));
+function render(){
+ const total=data.debts.reduce((s,d)=>s+Number(d.balance||0),0),paid=Math.max(0,51000000-total),pct=Math.min(100,paid/51000000*100);
+ $("totalDebt").textContent=fmt(total);$("remaining").textContent=fmt(total);$("progress").style.width=pct+"%";$("progressText").textContent=pct.toFixed(1)+"% mục tiêu đã hoàn thành";
+ $("incomeShow").textContent=fmt(data.income);$("livingShow").textContent=fmt(data.living);$("budgetShow").textContent=fmt(data.budget);
+ $("dueOverview").innerHTML=data.debts.filter(d=>d.due).map(d=>`<div class="debt row"><div><b>${d.name}</b><div class="muted">Hạn ngày ${String(d.due).padStart(2,"0")} hàng tháng · nhắc ngày ${String(d.remind).padStart(2,"0")}</div></div><b>${fmt(d.balance)}</b></div>`).join("")+'<div class="debt"><b>Vay gia đình</b><div class="muted">10 triệu · cần thỏa thuận lịch trả riêng</div></div>';
+ $("debtList").innerHTML=data.debts.map((d,i)=>`<div class="debt"><div class="row"><b>${d.name}</b><span class="muted">${d.due?`Hạn ngày ${d.due}`:"Theo thỏa thuận"}</span></div><label>Dư nợ còn lại (đ)</label><input type="number" min="0" data-debt="${i}" value="${d.balance}"></div>`).join("");
+ $("payDebt").innerHTML=data.debts.map((d,i)=>`<option value="${i}">${d.name}</option>`).join("");
+ $("history").innerHTML=data.history.length?data.history.slice().reverse().map(h=>`<div class="debt"><b>${h.name}</b> · ${fmt(h.amount)}<div class="muted">${h.date}</div></div>`).join(""):"Chưa có giao dịch.";
+ $("income").value=data.income;$("living").value=data.living;$("budget").value=data.budget;$("reserve").value=data.reserve;
+ $("sales").value=data.sales;$("cost").value=data.cost;$("bizCost").value=data.bizCost;$("receivable").value=data.receivable;
+ $("cashResult").textContent=`Dòng tiền sau sinh hoạt và ngân sách trả nợ: ${fmt(data.income-data.living-data.budget)}. Hãy bảo đảm ngân sách không âm và không làm thiếu chi phí thiết yếu.`;
+ const profit=data.sales-data.cost-data.bizCost;$("profitResult").textContent=`Lợi nhuận ước tính: ${fmt(profit)}. Đây là số liệu do anh nhập, cần đối chiếu tiền thực thu và công nợ khách hàng.`;
+ $("txList").innerHTML=data.transactions.slice().reverse().map(t=>`<div class="debt row"><span>${t.type==="income"?"Thu":"Chi"} · ${t.note||"Không ghi chú"}<div class="muted">${t.date}</div></span><b class="${t.type==="income"?"good":"danger"}">${fmt(t.amount)}</b></div>`).join("")||'<span class="muted">Chưa có giao dịch.</span>';
+ $("reminderList").innerHTML=data.debts.filter(d=>d.due).map(d=>`<div class="debt row"><span><b>${d.name}</b><div class="muted">Nhắc ngày ${String(d.remind).padStart(2,"0")} · hạn ngày ${String(d.due).padStart(2,"0")}</div></span><span class="muted">07:00</span></div>`).join("");
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["overview","debts","cash","business","reminders"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));});
+$("saveDebts").onclick=()=>{document.querySelectorAll("[data-debt]").forEach(inp=>data.debts[Number(inp.dataset.debt)].balance=Math.max(0,Number(inp.value)||0));save();render();alert("Đã lưu số dư nợ trên thiết bị.");};
+$("recordPay").onclick=()=>{const i=Number($("payDebt").value),a=Number($("payAmount").value);if(!(a>0))return alert("Nhập số tiền đã thanh toán.");data.debts[i].balance=Math.max(0,data.debts[i].balance-a);data.history.push({name:data.debts[i].name,amount:a,date:$("payDate").value||new Date().toISOString().slice(0,10)});save();$("payAmount").value="";render();alert("Đã ghi nhận thanh toán vào sổ theo dõi.");};
+$("saveCash").onclick=()=>{["income","living","budget","reserve"].forEach(k=>data[k]=Math.max(0,Number($(k).value)||0));save();render();};
+$("addTx").onclick=()=>{const a=Number($("txAmount").value);if(!(a>0))return alert("Nhập số tiền hợp lệ.");data.transactions.push({type:$("txType").value,amount:a,note:$("txNote").value,date:new Date().toLocaleDateString("vi-VN")});save();$("txAmount").value="";$("txNote").value="";render();};
+$("saveBiz").onclick=()=>{["sales","cost","bizCost","receivable"].forEach(k=>data[k]=Math.max(0,Number($(k).value)||0));save();render();};
+$("enableNotify").onclick=async()=>{if(!("Notification"in window)){ $("notifyStatus").textContent="Trình duyệt này không hỗ trợ thông báo.";return;}const p=await Notification.requestPermission();$("notifyStatus").textContent=p==="granted"?"Đã cấp quyền thông báo. Hãy giữ trang mở để app kiểm tra lịch.":"Chưa cấp quyền thông báo.";checkReminders();};
+function checkReminders(){const now=new Date(),day=now.getDate(),month=now.getMonth(),year=now.getFullYear();if(now.getHours()<7)return;data.debts.filter(d=>d.remind===day).forEach(d=>{const key=`${year}-${month}-${d.name}`;if(data.lastNotice===key)return;data.lastNotice=key;save();if("Notification"in window&&Notification.permission==="granted")new Notification("Nhắc chuẩn bị thanh toán",{body:`${d.name}: kiểm tra số tiền kỳ này và hạn thanh toán ngày ${d.due}. Không mặc định toàn bộ dư nợ là số tiền phải trả.`});});}
+$("payDate").value=new Date().toISOString().slice(0,10);render();checkReminders();setInterval(checkReminders,60000);
+</script>
+</body></html>
