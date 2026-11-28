@@ -1,0 +1,13 @@
+{
+  "name": "vi-thong-minh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vi Thong Minh - quan ly tai chinh ca nhan",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
